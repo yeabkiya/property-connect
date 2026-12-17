@@ -1,0 +1,15 @@
+# Local development database only. These passwords are not used anywhere real.
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: property_connect
+      MYSQL_USER: pc_user
+      MYSQL_PASSWORD: pc_password
+      MYSQL_ROOT_PASSWORD: root_password
+    ports:
+      - "3308:3306"
+    volumes:
+      - pc_data:/var/lib/mysql
+volumes:
+  pc_data:
