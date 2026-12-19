@@ -88,3 +88,23 @@ input:focus, select:focus, textarea:focus { outline: 2px solid color-mix(in srgb
 
 /* Footer */
 .site-footer { border-top: 1px solid var(--line); padding: 18px 0; font-size: 0.85rem; color: var(--muted); text-align: center; }
+
+/* Listings */
+.page-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.page-head h1 { margin: 0; }
+.listing-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.listing-card { padding: 0; overflow: hidden; transition: box-shadow 0.15s, transform 0.15s; }
+.listing-card:hover { box-shadow: 0 8px 24px rgb(0 0 0 / 0.12); transform: translateY(-2px); }
+.listing-img { width: 100%; height: 190px; object-fit: cover; display: block; }
+.listing-body { padding: 16px 18px 18px; }
+.listing-body h3 { margin: 2px 0 4px; }
+.price { margin: 0; font-size: 1.25rem; font-weight: 700; color: var(--accent); }
+.actions { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+.empty { text-align: center; padding: 40px 22px; }
+
+/* Wider forms, two-column rows, checkboxes */
+.form-wide { max-width: 640px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 520px) { .row { grid-template-columns: 1fr; } }
+label.check { font-weight: 400; }
+input[type="checkbox"] { display: inline-block; width: auto; margin: 0 8px 0 0; }
