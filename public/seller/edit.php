@@ -49,7 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // location s | price d | age i | floor_plan s | bedrooms i | bathrooms i
             // garden i | parking i | proximity s | image s | id i | user_id i
             $stmt->bind_param(
-                'sdisiiiissii',
+                'sdisidiissii',
                 $data['location'], $data['price'], $data['age'], $data['floor_plan'],
                 $data['bedrooms'], $data['bathrooms'], $data['garden'], $data['parking'],
                 $data['proximity'], $imagePath, $listing['id'], $user['id']

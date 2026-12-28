@@ -31,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // user_id i | location s | price d | age i | floor_plan s | bedrooms i
             // bathrooms i | garden i | parking i | proximity s | image s
             $stmt->bind_param(
-                'isdisiiiiss',
+                'isdisidiiss',
                 $user['id'], $data['location'], $data['price'], $data['age'], $data['floor_plan'],
                 $data['bedrooms'], $data['bathrooms'], $data['garden'], $data['parking'],
                 $data['proximity'], $image

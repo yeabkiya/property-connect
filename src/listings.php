@@ -37,9 +37,11 @@ function validate_listing(array $in): array
     if ($data['bedrooms'] === false) {
         $errors[] = 'Bedrooms must be a whole number (0-20).';
     }
-    $data['bathrooms'] = filter_var($in['bathrooms'] ?? '', FILTER_VALIDATE_INT, ['options' => ['min_range' => 0, 'max_range' => 20]]);
-    if ($data['bathrooms'] === false) {
-        $errors[] = 'Bathrooms must be a whole number (0-20).';
+    $data['bathrooms'] = filter_var($in['bathrooms'] ?? '', FILTER_VALIDATE_FLOAT);
+    // Half baths count as 0.5, so allow 0, 0.5, 1, 1.5 ... up to 20
+    if ($data['bathrooms'] === false || $data['bathrooms'] < 0 || $data['bathrooms'] > 20
+        || floor($data['bathrooms'] * 2) != $data['bathrooms'] * 2) {
+        $errors[] = 'Bathrooms must be a number in half steps, like 2 or 2.5 (0-20).';
     }
 
     return [$data, $errors];
@@ -85,7 +87,7 @@ function render_listing_form(array $f, string $action, string $label, bool $imag
                 <input type="number" name="bedrooms" value="<?= e((string) ($f['bedrooms'] ?? '')) ?>" required min="0" max="20">
             </label>
             <label>Bathrooms
-                <input type="number" name="bathrooms" value="<?= e((string) ($f['bathrooms'] ?? '')) ?>" required min="0" max="20">
+                <input type="number" name="bathrooms" step="0.5" value="<?= e(is_numeric($f['bathrooms'] ?? null) ? format_baths($f['bathrooms']) : (string) ($f['bathrooms'] ?? '')) ?>" required min="0" max="20">
             </label>
         </div>
 

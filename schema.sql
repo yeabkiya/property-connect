@@ -18,7 +18,7 @@ CREATE TABLE properties (
     age         SMALLINT UNSIGNED NOT NULL,
     floor_plan  VARCHAR(100) NOT NULL,
     bedrooms    TINYINT UNSIGNED NOT NULL,
-    bathrooms   TINYINT UNSIGNED NOT NULL,
+    bathrooms   DECIMAL(3,1) NOT NULL,
     garden      BOOLEAN NOT NULL DEFAULT 0,
     parking     BOOLEAN NOT NULL DEFAULT 0,
     proximity   TEXT NULL,

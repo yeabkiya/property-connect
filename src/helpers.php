@@ -59,3 +59,9 @@ function take_flashes(): array
     unset($_SESSION['flash']);
     return $messages;
 }
+
+// Shows bathrooms without a pointless ".0": 3.0 -> "3", 2.5 -> "2.5".
+function format_baths(string|float|int|null $value): string
+{
+    return rtrim(rtrim(number_format((float) $value, 1, '.', ''), '0'), '.');
+}
