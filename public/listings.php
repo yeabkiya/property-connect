@@ -14,10 +14,10 @@ if ($beds !== false) {
     $params[] = $beds;
 }
 
-$baths = filter_var($_GET['baths'] ?? '', FILTER_VALIDATE_INT, ['options' => ['min_range' => 0, 'max_range' => 20]]);
-if ($baths !== false) {
+$baths = filter_var($_GET['baths'] ?? '', FILTER_VALIDATE_FLOAT);
+if ($baths !== false && $baths >= 0 && $baths <= 20) {
     $where[] = 'p.bathrooms >= ?';
-    $types .= 'i';
+    $types .= 'd';
     $params[] = $baths;
 }
 
@@ -101,7 +101,7 @@ render_header('Browse listings');
             <div class="listing-body">
                 <p class="price">$<?= number_format((float) $p['price'], 0) ?></p>
                 <h3><?= e($p['location']) ?></h3>
-                <p class="muted"><?= (int) $p['bedrooms'] ?> bd &middot; <?= (int) $p['bathrooms'] ?> ba &middot; <?= e($p['floor_plan']) ?> &middot; <?= (int) $p['age'] ?> yrs old</p>
+                <p class="muted"><?= (int) $p['bedrooms'] ?> bd &middot; <?= e(format_baths($p['bathrooms'])) ?> ba &middot; <?= e($p['floor_plan']) ?> &middot; <?= (int) $p['age'] ?> yrs old</p>
                 <p>
                     <?php if ($p['garden']): ?><span class="tag">Garden</span><?php endif; ?>
                     <?php if ($p['parking']): ?><span class="tag">Parking</span><?php endif; ?>

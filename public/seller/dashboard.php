@@ -36,7 +36,7 @@ render_header('My listings');
             <div class="listing-body">
                 <p class="price">$<?= number_format((float) $p['price'], 0) ?></p>
                 <h3><?= e($p['location']) ?></h3>
-                <p class="muted"><?= (int) $p['bedrooms'] ?> bd &middot; <?= (int) $p['bathrooms'] ?> ba &middot; <?= e($p['floor_plan']) ?></p>
+                <p class="muted"><?= (int) $p['bedrooms'] ?> bd &middot; <?= e(format_baths($p['bathrooms'])) ?> ba &middot; <?= e($p['floor_plan']) ?></p>
                 <div class="actions">
                     <a class="btn btn-outline" href="/seller/edit.php?id=<?= (int) $p['id'] ?>">Edit</a>
                     <!-- Delete is a POST form with a CSRF token, never a plain link -->
